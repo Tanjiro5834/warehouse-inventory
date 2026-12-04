@@ -11,7 +11,9 @@ import { Button } from "./components/ui/Button";
 import { Input } from "./components/ui/Input";
 import { ConsumablesPage } from "./pages/ConsumablesPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { ToolsPage } from "./pages/ToolsPage"; // <-- Imported Tools Page
 import { useState } from "react";
+import { TechniciansPage } from "./pages/TechniciansPage";
 
 function LoginPage({
   onLogin,
@@ -79,6 +81,9 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
           <NavLink to="/tools" className={navClass}>
             Tools
           </NavLink>
+          <NavLink to="/technicians" className={navClass}>
+            Technicians
+          </NavLink>
         </nav>
         <div className="mt-auto">
           <p className="text-sm text-slate-500 mb-2">
@@ -94,7 +99,10 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/consumables" element={<ConsumablesPage />} />
+          <Route path="/tools" element={<ToolsPage />} />{" "}
+          {/* <-- Added Route */}
           <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/technicians" element={<TechniciansPage />} />
         </Routes>
       </main>
     </div>
@@ -104,7 +112,13 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
 export default function App() {
   const { user, isLoading, login, logout } = useAuth();
 
-  if (isLoading) return <div className="p-8 text-center">Loading...</div>;
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-slate-50">
+        <p className="text-slate-500">Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <ToastProvider>
