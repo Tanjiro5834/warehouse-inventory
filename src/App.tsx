@@ -14,6 +14,11 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { ToolsPage } from "./pages/ToolsPage"; // <-- Imported Tools Page
 import { useState } from "react";
 import { TechniciansPage } from "./pages/TechniciansPage";
+import { StockInOutPage } from "./pages/StockInOutPage";
+import { SuppliersPage } from "./pages/SuppliersPage";
+import { TransactionsPage } from "./pages/TransactionsPage";
+import { UsersPage } from "./pages/UsersPage";
+import { SettingsPage } from "./pages/SettingsPage";
 
 function LoginPage({
   onLogin,
@@ -71,7 +76,7 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
     <div className="flex min-h-screen bg-slate-50">
       <aside className="w-64 border-r bg-white p-4 flex flex-col">
         <h2 className="mb-6 text-xl font-bold text-slate-900">WIMS</h2>
-        <nav className="space-y-2 flex-1">
+        <nav className="space-y-2 flex-1 overflow-y-auto">
           <NavLink to="/" className={navClass}>
             Dashboard
           </NavLink>
@@ -81,11 +86,36 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
           <NavLink to="/tools" className={navClass}>
             Tools
           </NavLink>
+          <NavLink to="/stock-in" className={navClass}>
+            Stock In
+          </NavLink>
+          <NavLink to="/stock-out" className={navClass}>
+            Stock Out
+          </NavLink>
+          <NavLink to="/suppliers" className={navClass}>
+            Suppliers
+          </NavLink>
           <NavLink to="/technicians" className={navClass}>
             Technicians
           </NavLink>
+          <NavLink to="/transactions" className={navClass}>
+            Transactions
+          </NavLink>
+
+          {/* Admin Only Links */}
+          {user.isAdmin && (
+            <>
+              <div className="my-2 border-t border-slate-200"></div>
+              <NavLink to="/users" className={navClass}>
+                Users
+              </NavLink>
+              <NavLink to="/settings" className={navClass}>
+                Settings
+              </NavLink>
+            </>
+          )}
         </nav>
-        <div className="mt-auto">
+        <div className="mt-auto pt-4">
           <p className="text-sm text-slate-500 mb-2">
             Logged in as {user.displayName}
           </p>
@@ -99,10 +129,24 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/consumables" element={<ConsumablesPage />} />
-          <Route path="/tools" element={<ToolsPage />} />{" "}
-          {/* <-- Added Route */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/tools" element={<ToolsPage />} />
+          <Route path="/stock-in" element={<StockInOutPage type="in" />} />
+          <Route path="/stock-out" element={<StockInOutPage type="out" />} />
+          <Route path="/suppliers" element={<SuppliersPage />} />
           <Route path="/technicians" element={<TechniciansPage />} />
+          <Route path="/transactions" element={<TransactionsPage />} />
+
+          {/* Admin Only Routes */}
+          <Route
+            path="/users"
+            element={user.isAdmin ? <UsersPage /> : <Navigate to="/" />}
+          />
+          <Route
+            path="/settings"
+            element={user.isAdmin ? <SettingsPage /> : <Navigate to="/" />}
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>

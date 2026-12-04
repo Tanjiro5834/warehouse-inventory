@@ -1,9 +1,6 @@
 import { userRepository } from "../repositories/userRepository";
 import type { User } from "../types/models";
 
-// SECURITY WARNING: Client-side auth is for offline/demo use ONLY.
-// It is not secure against XSS or physical access to the browser.
-
 const encoder = new TextEncoder();
 
 async function deriveHash(
@@ -65,5 +62,34 @@ export const authService = {
       return user;
     }
     return null;
+  },
+
+  async createUser(
+    username: string,
+    displayName: string,
+    password: string,
+    isAdmin: boolean,
+  ): Promise<void> {
+    const existing = userRepository
+      .getAll()
+      .find((u) => u.username === username);
+    if (existing) throw new Error("Username already exists");
+
+    const salt = generateSalt();
+    const hash = await deriveHash(password, salt);
+    const now = new Date().toISOString();
+
+    const newUser: User = {
+      id: crypto.randomUUID(),
+      username,
+      displayName,
+      passwordSalt: salt,
+      passwordHash: hash,
+      isAdmin,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    userRepository.create(newUser);
   },
 };
