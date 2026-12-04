@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { inventoryService } from "./inventoryService";
 import { consumableRepository } from "../repositories/consumableRepository";
 import { InsufficientStockError } from "./errors";

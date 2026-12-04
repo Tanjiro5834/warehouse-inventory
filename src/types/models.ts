@@ -1,6 +1,5 @@
 import type {
   ItemCategory,
-  StockStatus,
   ToolStatus,
   TransactionType,
   UnitOfMeasure,

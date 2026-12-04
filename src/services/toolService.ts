@@ -4,7 +4,7 @@ import { toolRepository } from "../repositories/toolRepository";
 import { toolCheckoutRepository } from "../repositories/toolCheckoutRepository";
 import { transactionRepository } from "../repositories/transactionRepository";
 import type { ToolCheckout, Transaction } from "../types/models";
-import { ToolStatus, TransactionType } from "../types/enums";
+import { ToolStatus } from "../types/enums";
 import { AlreadyCheckedOutError } from "./errors";
 
 export const toolService = {

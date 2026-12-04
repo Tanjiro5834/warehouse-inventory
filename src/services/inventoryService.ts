@@ -8,10 +8,7 @@ import type {
   StockInRecord,
   StockOutRecord,
   Transaction,
-  StockInLine,
-  StockOutLine,
 } from "../types/models";
-import { TransactionType } from "../types/enums";
 import { InsufficientStockError, SerialMismatchError } from "./errors";
 
 export const inventoryService = {

@@ -6,7 +6,7 @@ import { Modal } from "../components/ui/Modal";
 import { Input } from "../components/ui/Input";
 import { useToast } from "../components/Toast";
 import type { Consumable } from "../types/models";
-import { StockStatus, ItemCategory } from "../types/enums";
+import { ItemCategory } from "../types/enums";
 
 export function ConsumablesPage() {
   const { consumables, refresh, createConsumable, deleteConsumable } =
