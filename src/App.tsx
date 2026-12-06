@@ -90,7 +90,6 @@ function LoginPage({
 }
 
 function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
-  // State to handle sidebar toggle
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -101,18 +100,18 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
     }`;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50/50">
+    // Outer container: Fixed to screen height, no scroll
+    <div className="flex h-screen w-full overflow-hidden bg-slate-50/50">
       {/* SIDEBAR */}
       <aside
         className={`${
           isSidebarOpen ? "w-72" : "w-0"
-        } relative flex flex-col border-r border-slate-200 bg-white shadow-sm transition-all duration-300 ease-in-out z-20 overflow-hidden`}
+        } relative flex flex-col border-r border-slate-200 bg-white shadow-sm transition-all duration-300 ease-in-out z-20 overflow-hidden shrink-0`}
       >
-        <div className="flex w-72 flex-1 flex-col p-6">
-          {/* LOGO & BRANDING */}
-          <div className="mb-8 flex items-center gap-3">
+        <div className="flex w-72 flex-1 flex-col p-6 overflow-hidden">
+          <div className="mb-8 flex items-center gap-3 shrink-0">
             <img
-              src="/coronacion logo.png"
+              src="/coronacion-logo.png"
               alt="Logo"
               className="h-10 w-10 shrink-0 rounded-xl object-cover shadow-md"
             />
@@ -126,7 +125,8 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             </div>
           </div>
 
-          <nav className="flex-1 space-y-1.5 overflow-y-auto pr-2 custom-scrollbar">
+          {/* Sidebar Nav: Scrollable if menu gets too long */}
+          <nav className="flex-1 space-y-1.5 overflow-y-auto pr-2 min-h-0">
             <NavLink to="/" className={navClass}>
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </NavLink>
@@ -168,7 +168,7 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             )}
           </nav>
 
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 shrink-0">
             <div className="mb-4 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200">
               <p className="text-xs text-slate-500">Signed in as</p>
               <p className="truncate text-sm font-semibold text-slate-900">
@@ -186,9 +186,10 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
         </div>
       </aside>
 
-      {/* MAIN CONTENT AREA */}
-      <div className="flex flex-1 flex-col overflow-hidden relative">
-        {/* TOP BAR WITH HAMBURGER */}
+      {/* RIGHT SIDE (Header + Main Content) */}
+      {/* min-h-0 and min-w-0 are crucial here to allow flex children to scroll */}
+      <div className="flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden relative">
+        {/* TOP BAR */}
         <header className="flex h-16 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-6 shadow-sm z-10">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -201,12 +202,11 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             )}
           </button>
           <div className="flex-1"></div>
-          {/* Pwede kang maglagay ng search bar o profile pic dito sa future */}
         </header>
 
-        {/* DYNAMIC ROUTES */}
-        <main className="flex-1 overflow-y-auto p-8 lg:p-12 custom-scrollbar">
-          <div className="mx-auto max-w-6xl">
+        {/* MAIN SCROLLABLE AREA */}
+        <main className="flex-1 overflow-y-auto min-h-0 p-8 lg:p-12">
+          <div className="mx-auto max-w-6xl pb-24">
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/consumables" element={<ConsumablesPage />} />
