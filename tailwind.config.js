@@ -3,6 +3,9 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Geist Mono"', "monospace"], // <-- Gagawing Geist Mono ang buong app
+      },
       colors: {
         brand: {
           50: "#eef2ff",

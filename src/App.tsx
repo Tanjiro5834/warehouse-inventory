@@ -11,14 +11,14 @@ import { Button } from "./components/ui/Button";
 import { Input } from "./components/ui/Input";
 import { ConsumablesPage } from "./pages/ConsumablesPage";
 import { DashboardPage } from "./pages/DashboardPage";
-import { ToolsPage } from "./pages/ToolsPage"; // <-- Imported Tools Page
-import { useState } from "react";
-import { TechniciansPage } from "./pages/TechniciansPage";
+import { ToolsPage } from "./pages/ToolsPage";
 import { StockInOutPage } from "./pages/StockInOutPage";
 import { SuppliersPage } from "./pages/SuppliersPage";
+import { TechniciansPage } from "./pages/TechniciansPage";
 import { TransactionsPage } from "./pages/TransactionsPage";
 import { UsersPage } from "./pages/UsersPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { useState } from "react";
 
 function LoginPage({
   onLogin,
@@ -39,9 +39,16 @@ function LoginPage({
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-lg border bg-white p-6 shadow-sm"
+        className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-xl"
       >
-        <h1 className="mb-6 text-2xl font-bold text-slate-900">WIMS Login</h1>
+        <div className="mb-8 flex flex-col items-center gap-4">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 shadow-inner">
+            <div className="h-6 w-6 rotate-45 transform border-2 border-white bg-white/20"></div>
+          </div>
+          <h1 className="text-xl font-bold text-slate-900">
+            Coronacion Tracker
+          </h1>
+        </div>
         <div className="space-y-4">
           <Input
             label="Username"
@@ -55,7 +62,7 @@ function LoginPage({
             onChange={(e) => setPassword(e.target.value)}
             error={error}
           />
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="w-full py-2.5">
             Sign In
           </Button>
         </div>
@@ -66,17 +73,35 @@ function LoginPage({
 
 function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `block rounded-md px-3 py-2 font-medium transition-colors ${
+    `flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "bg-brand-50 text-brand-700"
-        : "text-slate-600 hover:bg-slate-100"
+        ? "bg-brand-50 text-brand-700 shadow-sm ring-1 ring-brand-500/10"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
     }`;
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="w-64 border-r bg-white p-4 flex flex-col">
-        <h2 className="mb-6 text-xl font-bold text-slate-900">WIMS</h2>
-        <nav className="space-y-2 flex-1 overflow-y-auto">
+    <div className="flex min-h-screen bg-slate-50/50">
+      <aside className="w-72 border-r border-slate-200 bg-white p-6 flex flex-col shadow-sm z-10">
+        {/* NEW LOGO & BRANDING */}
+        <div className="mb-8 flex items-center gap-3">
+          {/* CSS-only Geometric Logo */}
+          <img
+            src="/coronacion logo.png"
+            alt="Logo"
+            className="h-10 w-10 rounded-xl object-cover shadow-md"
+          />
+
+          <div className="flex flex-col">
+            <span className="text-lg font-bold leading-tight tracking-tight text-slate-900">
+              Coronacion
+            </span>
+            <span className="text-xs font-medium uppercase tracking-widest text-slate-500">
+              Warehouse
+            </span>
+          </div>
+        </div>
+
+        <nav className="space-y-1.5 flex-1 overflow-y-auto pr-2">
           <NavLink to="/" className={navClass}>
             Dashboard
           </NavLink>
@@ -102,10 +127,12 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             Transactions
           </NavLink>
 
-          {/* Admin Only Links */}
           {user.isAdmin && (
             <>
-              <div className="my-2 border-t border-slate-200"></div>
+              <div className="my-4 border-t border-slate-200"></div>
+              <div className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Admin Panel
+              </div>
               <NavLink to="/users" className={navClass}>
                 Users
               </NavLink>
@@ -115,39 +142,59 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             </>
           )}
         </nav>
-        <div className="mt-auto pt-4">
-          <p className="text-sm text-slate-500 mb-2">
-            Logged in as {user.displayName}
-          </p>
-          <Button variant="secondary" onClick={onLogout} className="w-full">
+
+        <div className="mt-auto pt-6">
+          <div className="mb-4 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200">
+            <p className="text-xs text-slate-500">Signed in as</p>
+            <p className="truncate text-sm font-semibold text-slate-900">
+              {user.displayName}
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            onClick={onLogout}
+            className="w-full justify-start text-slate-600 hover:text-red-600 hover:bg-red-50"
+          >
+            <svg
+              className="mr-2 h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
+            </svg>
             Logout
           </Button>
         </div>
       </aside>
 
-      <main className="flex-1 p-8">
-        <Routes>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/consumables" element={<ConsumablesPage />} />
-          <Route path="/tools" element={<ToolsPage />} />
-          <Route path="/stock-in" element={<StockInOutPage type="in" />} />
-          <Route path="/stock-out" element={<StockInOutPage type="out" />} />
-          <Route path="/suppliers" element={<SuppliersPage />} />
-          <Route path="/technicians" element={<TechniciansPage />} />
-          <Route path="/transactions" element={<TransactionsPage />} />
-
-          {/* Admin Only Routes */}
-          <Route
-            path="/users"
-            element={user.isAdmin ? <UsersPage /> : <Navigate to="/" />}
-          />
-          <Route
-            path="/settings"
-            element={user.isAdmin ? <SettingsPage /> : <Navigate to="/" />}
-          />
-
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+      <main className="flex-1 overflow-y-auto p-8 lg:p-12">
+        <div className="mx-auto max-w-6xl">
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/consumables" element={<ConsumablesPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/stock-in" element={<StockInOutPage type="in" />} />
+            <Route path="/stock-out" element={<StockInOutPage type="out" />} />
+            <Route path="/suppliers" element={<SuppliersPage />} />
+            <Route path="/technicians" element={<TechniciansPage />} />
+            <Route path="/transactions" element={<TransactionsPage />} />
+            <Route
+              path="/users"
+              element={user.isAdmin ? <UsersPage /> : <Navigate to="/" />}
+            />
+            <Route
+              path="/settings"
+              element={user.isAdmin ? <SettingsPage /> : <Navigate to="/" />}
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
       </main>
     </div>
   );
@@ -159,7 +206,9 @@ export default function App() {
   if (isLoading) {
     return (
       <div className="flex h-screen items-center justify-center bg-slate-50">
-        <p className="text-slate-500">Loading...</p>
+        <div className="animate-pulse text-sm font-medium text-slate-400">
+          Loading workspace...
+        </div>
       </div>
     );
   }
