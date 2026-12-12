@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Geist Mono"', "monospace"], // <-- Gagawing Geist Mono ang buong app
+        sans: ['"Inter Variable"', "system-ui", "sans-serif"],
+        mono: ['"Geist Mono Variable"', "monospace"],
       },
       colors: {
         brand: {

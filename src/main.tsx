@@ -4,6 +4,8 @@ import { runMigrations } from "./storage/migration";
 import { authService } from "./services/authService"; // <-- Add this
 import App from "./App";
 import "./index.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/geist-mono";
 
 runMigrations();
 
