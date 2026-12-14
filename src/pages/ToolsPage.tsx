@@ -42,7 +42,6 @@ export function ToolsPage() {
       category: ItemCategory.Tool,
       status: ToolStatus.Available,
       serialNumber: serial,
-      supplierId: null,
       location: "Tool Room",
       notes: "",
     });

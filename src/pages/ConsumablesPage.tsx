@@ -39,7 +39,6 @@ export function ConsumablesPage() {
       quantity: Number(quantity),
       reorderLevel: Number(reorderLevel),
       unitId: "dummy-unit", // We will hook up Units later
-      supplierId: null,
       location: "A1",
       notes: "",
     });

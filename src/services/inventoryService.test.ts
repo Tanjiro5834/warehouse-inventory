@@ -32,7 +32,6 @@ describe("Inventory Service", () => {
     unitId: "unit-1",
     quantity: 10,
     reorderLevel: 2,
-    supplierId: null,
     location: "A1",
     notes: "",
     createdAt: new Date().toISOString(),

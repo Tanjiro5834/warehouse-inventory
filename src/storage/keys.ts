@@ -8,7 +8,7 @@ export const SCHEMA_VERSION_KEY = "wims:v1:schema-version" as const;
 export const COLLECTIONS = {
   users: "wims:v1:users",
   units: "wims:v1:units",
-  suppliers: "wims:v1:suppliers",
+  brands: "wims:v1:brands",
   technicians: "wims:v1:technicians",
   consumables: "wims:v1:consumables",
   tools: "wims:v1:tools",

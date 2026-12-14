@@ -29,12 +29,11 @@ export interface Unit extends Entity {
   unitType: UnitType;
 }
 
-export interface Supplier extends Entity {
-  name: string;
-  contactPerson: string;
-  email: string;
-  phone: string;
-  address: string;
+export interface Brand extends Entity {
+  brandName: string;
+  indoorModel: string;
+  outdoorModel: string;
+  serialNumber: string;
 }
 
 export interface Technician extends Entity {
@@ -51,7 +50,6 @@ export interface Consumable extends Entity {
   unitId: string; // FK -> Unit
   quantity: number;
   reorderLevel: number;
-  supplierId: string | null;
   location: string;
   notes: string;
 }
@@ -62,7 +60,6 @@ export interface Tool extends Entity {
   category: ItemCategory; // always ItemCategory.Tool
   status: ToolStatus;
   serialNumber: string;
-  supplierId: string | null;
   location: string;
   notes: string;
 }
@@ -84,7 +81,6 @@ export interface StockInLine {
 
 export interface StockInRecord extends Entity {
   reference: string;
-  supplierId: string | null;
   receivedAt: string; // ISO
   recordedByUserId: string;
   lines: StockInLine[];

@@ -13,7 +13,7 @@ import { ConsumablesPage } from "./pages/ConsumablesPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ToolsPage } from "./pages/ToolsPage";
 import { StockInOutPage } from "./pages/StockInOutPage";
-import { SuppliersPage } from "./pages/SuppliersPage";
+import { BrandsPage } from "./pages/BrandsPage"; // Updated import
 import { TechniciansPage } from "./pages/TechniciansPage";
 import { TransactionsPage } from "./pages/TransactionsPage";
 import { UsersPage } from "./pages/UsersPage";
@@ -26,7 +26,7 @@ import {
   Wrench,
   ArrowDownToLine,
   ArrowUpFromLine,
-  Truck,
+  Tag, // Changed Truck to Tag
   Users,
   History,
   ShieldAlert,
@@ -36,6 +36,7 @@ import {
   X,
 } from "lucide-react";
 
+// ... (LoginPage component remains exactly the same) ...
 function LoginPage({
   onLogin,
 }: {
@@ -142,9 +143,12 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
             <NavLink to="/stock-out" className={navClass}>
               <ArrowUpFromLine className="h-4 w-4" /> Stock Out
             </NavLink>
-            <NavLink to="/suppliers" className={navClass}>
-              <Truck className="h-4 w-4" /> Suppliers
+
+            {/* UPDATED NAV LINK FOR BRANDS */}
+            <NavLink to="/brands" className={navClass}>
+              <Tag className="h-4 w-4" /> Brands
             </NavLink>
+
             <NavLink to="/technicians" className={navClass}>
               <Users className="h-4 w-4" /> Technicians
             </NavLink>
@@ -187,7 +191,6 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
       </aside>
 
       {/* RIGHT SIDE (Header + Main Content) */}
-      {/* min-h-0 and min-w-0 are crucial here to allow flex children to scroll */}
       <div className="flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden relative">
         {/* TOP BAR */}
         <header className="flex h-16 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-6 shadow-sm z-10">
@@ -216,7 +219,10 @@ function AppLayout({ user, onLogout }: { user: any; onLogout: () => void }) {
                 path="/stock-out"
                 element={<StockInOutPage type="out" />}
               />
-              <Route path="/suppliers" element={<SuppliersPage />} />
+
+              {/* UPDATED ROUTE FOR BRANDS */}
+              <Route path="/brands" element={<BrandsPage />} />
+
               <Route path="/technicians" element={<TechniciansPage />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route
